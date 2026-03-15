@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Portal JA V13</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>PORTAL JA V13</header>
+
+<div class="sidebar">
+  <li onclick="mostrar('login')">🔑 Login</li>
+  <li onclick="mostrar('cliente')">👤 Área Cliente</li>
+  <li id="menuAdmin" onclick="mostrar('admin')" style="display:none">⚙ Painel ADM</li>
+  <li onclick="mostrar('tools')">🛠 Ferramentas</li>
+  <li onclick="mostrar('yt')">🎵 YouTube MP3</li>
+  <li onclick="mostrar('chat')">🤖 Chat IA</li>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="section active">
+<h2>Login</h2>
+<input id="user" placeholder="Usuário">
+<input id="senha" type="password" placeholder="Senha">
+<button onclick="login()">Entrar</button>
+<p id="status"></p>
+<hr>
+<p>📞 Suporte: (64) 99989-0702</p>
+</div>
+
+<!-- CLIENTE -->
+<div id="cliente" class="section">
+<h2>Área do Cliente</h2>
+<div class="card">
+<h4>Minecraft Web</h4>
+<button onclick="abrir('https://classic.minecraft.net')">Abrir Minecraft</button>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="section">
+<h2>Painel Administrativo</h2>
+<h3>Permissões dos Usuários:</h3>
+<ul>
+<li><b>MASTER</b>: Criar, deletar usuários e resetar qualquer senha</li>
+<li><b>ADMIN</b>: Resetar senha de clientes e outros admins (não MASTER)</li>
+<li><b>CLIENTE</b>: Não tem acesso ao painel administrativo</li>
+</ul>
+<hr>
+
+<h3>Criar Usuário (MASTER)</h3>
+<input id="novoUser" placeholder="Usuário">
+<input id="novaSenha" placeholder="Senha">
+<select id="tipoUser">
+<option value="cliente">Cliente</option>
+<option value="admin">Admin</option>
+<option value="master">Master</option>
+</select>
+<button onclick="criarUsuario()">Criar</button>
+<hr>
+
+<h3>Resetar senha</h3>
+<input id="resetUser" placeholder="Usuário">
+<input id="resetSenha" placeholder="Nova senha">
+<button onclick="resetarSenha()">Resetar</button>
+<hr>
+
+<h3>Deletar Usuário (MASTER)</h3>
+<input id="delUser" placeholder="Usuário a deletar">
+<button onclick="deletarUsuario()">Deletar</button>
+<hr>
+
+<h3>IPs de quem entrou</h3>
+<ul id="userIPs"></ul>
+</div>
+
+<!-- FERRAMENTAS -->
+<div id="tools" class="section">
+<h2>Ferramentas</h2>
+<div class="card">
+IP<br>
+<button onclick="ip()">Mostrar</button>
+<p id="ip"></p>
+</div>
+<div class="card">
+Calculadora<br>
+<input id="n1" placeholder="Número 1">
+<input id="n2" placeholder="Número 2">
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">-</button>
+<button onclick="calc('*')">*</button>
+<button onclick="calc('/')">/</button>
+<p id="res"></p>
+</div>
+<div class="card">
+Mini navegador<br>
+<input id="urlNav" placeholder="https://site.com">
+<button onclick="abrirNav()">Abrir</button>
+<iframe id="iframeNav" style="width:100%;height:200px;"></iframe>
+</div>
+<div class="card">
+Editor de código<br>
+<textarea rows="5">void setup(){ }\nvoid loop(){ }</textarea>
+</div>
+</div>
+
+<!-- YOUTUBE -->
+<div id="yt" class="section">
+<h2>YouTube → MP3</h2>
+<input id="linkYT" placeholder="Cole o link">
+<button onclick="yt()">Converter</button>
+<p id="ytRes"></p>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="section">
+<h2>Chat IA</h2>
+<div id="chatArea"></div>
+<textarea id="pergunta" placeholder="Digite algo"></textarea>
+<button onclick="chat()">Enviar</button>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
